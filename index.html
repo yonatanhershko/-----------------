@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מחשבון Black-Scholes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>מחשבון Black-Scholes</h1>
+            <p>תמחור אופציות מקצועי עם פירוט מלא של השלבים</p>
+        </div>
+        
+        <div class="content">
+            <div class="input-section">
+                <h2 style="margin-bottom: 20px; color: #333;">נתוני קלט</h2>
+                
+                <div class="input-group">
+                    <label>סוג האופציה</label>
+                    <select id="optionType">
+                        <option value="call">Call (אופציית קנייה)</option>
+                        <option value="put">Put (אופציית מכירה)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>מחיר נוכחי של הנכס (S₀) - ₪</label>
+                    <input type="number" id="spotPrice" value="111.30" step="0.01">
+                </div>
+                
+                <div class="input-group">
+                    <label>מחיר מימוש (Strike Price - K) - ₪</label>
+                    <input type="number" id="strikePrice" value="110" step="0.01">
+                </div>
+                
+                <div class="input-group">
+                    <label>זמן לפקיעה בשנים (T)</label>
+                    <input type="number" id="timeToExpiry" value="0.125" step="0.001">
+                    <small>0.125 שנים = 1.5 חודשים (45 ימים)</small>
+                </div>
+                
+                <div class="input-group">
+                    <label>סטיית תקן (Volatility - σ)</label>
+                    <input type="number" id="volatility" value="20" step="0.1">
+                    <small>הזן באחוזים (20 = 20%)</small>
+                </div>
+                
+                <div class="input-group">
+                    <label>ריבית חסרת סיכון (r)</label>
+                    <input type="number" id="riskFreeRate" value="4.5" step="0.1">
+                    <small>הזן באחוזים שנתיים (4.5 = 4.5%)</small>
+                </div>
+                
+                <button class="btn" onclick="calculate()">חשב מחיר אופציה</button>
+            </div>
+            
+            <div class="results" id="results">
+                <div class="result-box">
+                    <h3>מחיר האופציה (Premium)</h3>
+                    <div class="result-value" id="optionPrice">-</div>
+                </div>
+                
+                <div class="greeks">
+                    <div class="greek-box">
+                        <div class="greek-name">Delta (Δ)</div>
+                        <div class="greek-value" id="delta">-</div>
+                    </div>
+                    <div class="greek-box">
+                        <div class="greek-name">Gamma (Γ)</div>
+                        <div class="greek-value" id="gamma">-</div>
+                    </div>
+                    <div class="greek-box">
+                        <div class="greek-name">Theta (Θ)</div>
+                        <div class="greek-value" id="theta">-</div>
+                    </div>
+                    <div class="greek-box">
+                        <div class="greek-name">Vega (ν)</div>
+                        <div class="greek-value" id="vega">-</div>
+                    </div>
+                </div>
+                
+                <div class="steps" id="steps">
+                    <h3>שלבי החישוב המפורטים</h3>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>© 2025 All Rights Reserved to Yonatan Hershko</p>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
